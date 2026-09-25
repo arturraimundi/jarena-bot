@@ -3,12 +3,12 @@
  * para a criação de um agente mais esperto. Para mais informações sobre métodos que podem
  * ser utilizados, veja a classe Agente.java.
  * 
- * Fernando Bevilacqua <fernando.bevilacqua@uffs.edu.br>
+ * raimundo e comapany
  */
 
 package br.uffs.cc.jarena;
 
-public class AgenteDummy extends Agente
+public class AgenteWojackChad extends Agente
 {
 	public AgenteDummy(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
