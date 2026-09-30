@@ -59,7 +59,7 @@ public class Arena implements Runnable {
 
 		for (i = 0; i < 15; i++) {
 			adicionaEntidade(new AgenteDummy(0, 0, Constants.ENTIDADE_ENERGIA_INICIAL));					
-			adicionaEntidade(new AgenteWojackChad(0, 0, Constants.ENTIDADE_ENERGIA_INICIAL));				
+			adicionaEntidade(new Agente007(1, 0, Constants.ENTIDADE_ENERGIA_INICIAL));				
 			adicionaEntidade(new AgenteInimigo((int)(Constants.LARGURA_TELA * 0.95), 0, Constants.ENTIDADE_ENERGIA_INICIAL));						
 		}
 	}
