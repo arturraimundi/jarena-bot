@@ -8,7 +8,7 @@
 
 package br.uffs.cc.jarena;
 
-public class AgenteWojackChad extends Agente
+public class Agente007 extends Agente
 {
 	public AgenteDummy(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
