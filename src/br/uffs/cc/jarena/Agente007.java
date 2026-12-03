@@ -10,7 +10,7 @@ package br.uffs.cc.jarena;
 
 public class Agente007 extends Agente
 {
-	public AgenteDummy(Integer x, Integer y, Integer energia) {
+	public Agente007(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
 		setDirecao(geraDirecaoAleatoria());
 	}
