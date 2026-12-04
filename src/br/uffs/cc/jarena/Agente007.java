@@ -17,7 +17,13 @@ public class Agente007 extends Agente
 	
 	public void pensa() {
 		if(!podeMoverPara(getDirecao())) {
-			setDirecao(geraDirecaoAleatoria());
+			int novaDirecao = geraDirecaoAleatoria();
+
+			while(!podeMoverPara(novaDirecao)) {
+				novaDirecao = geraDirecaoAleatoria();
+			}
+
+			setDirecao(novaDirecao);
 		}
 
 		// if(podeDividir() && getEnergia() >= 1000) {
