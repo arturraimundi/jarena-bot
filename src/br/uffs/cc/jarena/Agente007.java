@@ -16,6 +16,13 @@ public class Agente007 extends Agente
 	}
 	
 	public void pensa() {
+
+		if(getEnergia() <= 300) {
+			// se tiver com pouca energia, fica parado	
+			para();
+			return;
+		}
+
 		if(!podeMoverPara(getDirecao())) {
 			int novaDirecao = geraDirecaoAleatoria();
 
