@@ -20,13 +20,14 @@ public class Agente007 extends Agente
 			setDirecao(geraDirecaoAleatoria());
 		}
 
-		if(podeDividir() && getEnergia() >= 1000) {
-			divide();
-		}
+		// if(podeDividir() && getEnergia() >= 1000) {
+		// 	divide();
+		// }
 	}
 	
 	public void recebeuEnergia() {
 		setDirecao(NENHUMA_DIRECAO);
+		para();
 	}
 	
 	public void tomouDano(int energiaRestanteInimigo) {
@@ -43,7 +44,6 @@ public class Agente007 extends Agente
 	}
 	
 	public String getEquipe() {
-		// Definimos que o nome da equipe do agente é "Fernando".
 		return "007/";
 	}
 }
