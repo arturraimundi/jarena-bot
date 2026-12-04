@@ -9,6 +9,7 @@ package br.uffs.cc.jarena;
 public class Agente007 extends Agente
 {
 	private int passosFuga;
+	private boolean economizando;
 
 	public Agente007(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
@@ -17,8 +18,8 @@ public class Agente007 extends Agente
 	
 	public void pensa() {
 
-		if(getEnergia() <= 300) {
-			// se tiver com pouca energia, fica parado	
+		if(economizando || getEnergia() <= 300) {
+			// fica parado se: estiver economizando energia ou se tiver pouca energia
 			para();
 			return;
 		}
@@ -62,6 +63,9 @@ public class Agente007 extends Agente
 	
 	public void ganhouCombate() {
 		// Invocado se estamos batalhando e nosso inimigo morreu.
+		// quando vence, para o turno para economizar
+		economizando = true;
+		para();
 	}
 	
 	public void recebeuMensagem(String msg) {
