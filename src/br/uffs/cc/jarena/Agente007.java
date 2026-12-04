@@ -10,6 +10,8 @@ package br.uffs.cc.jarena;
 
 public class Agente007 extends Agente
 {
+	private int passosFuga;
+
 	public Agente007(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
 		setDirecao(geraDirecaoAleatoria());
@@ -29,6 +31,10 @@ public class Agente007 extends Agente
 		// if(podeDividir() && getEnergia() >= 1000) {
 		// 	divide();
 		// }
+
+		if(passosFuga > 0) {
+			passosFuga--;
+		}
 	}
 	
 	public void recebeuEnergia() {
@@ -39,6 +45,15 @@ public class Agente007 extends Agente
 	public void tomouDano(int energiaRestanteInimigo) {
 		// Invocado quando o agente está na mesma posição que um agente inimigo
 		// e eles estão batalhando (ambos tomam dano).
+
+		if (energiaRestanteInimigo < 150 && getEnergia() > energiaRestanteInimigo) {
+			// se inimigo tem pouca energia não foge
+			return;
+		} else {
+			// se inimigo tem mais energia, foge
+			setDirecao(geraDirecaoAleatoria());
+			passosFuga = 5;
+		}
 	}
 	
 	public void ganhouCombate() {
