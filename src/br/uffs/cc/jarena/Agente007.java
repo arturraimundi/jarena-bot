@@ -1,9 +1,7 @@
-/**
- * Um exemplo de agente que anda aleatoriamente na arena. Esse agente pode ser usado como base
- * para a criação de um agente mais esperto. Para mais informações sobre métodos que podem
- * ser utilizados, veja a classe Agente.java.
- * 
- * raimundo e comapany
+/*
+Integrantes: 
+- Danieli do N. Dalla Vecchia
+- Kaua de Liz Oliveira
  */
 
 package br.uffs.cc.jarena;
@@ -38,7 +36,6 @@ public class Agente007 extends Agente
 	}
 	
 	public void recebeuEnergia() {
-		setDirecao(NENHUMA_DIRECAO);
 		para();
 	}
 	
