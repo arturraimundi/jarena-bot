@@ -15,7 +15,7 @@ public class Agente007 extends Agente
 		setDirecao(geraDirecaoAleatoria());
 	}
 	
-	public void pensa(int energiaRestanteInimigo) {
+	public void pensa() {
 		if(!podeMoverPara(getDirecao())) {
 			setDirecao(geraDirecaoAleatoria());
 		}
@@ -26,7 +26,7 @@ public class Agente007 extends Agente
 	}
 	
 	public void recebeuEnergia() {
-		// Invocado sempre que o agente recebe energia.
+		setDirecao(NENHUMA_DIRECAO);
 	}
 	
 	public void tomouDano(int energiaRestanteInimigo) {
