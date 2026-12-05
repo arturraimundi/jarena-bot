@@ -17,7 +17,9 @@ public class Agente007 extends Agente
 	}
 	
 	public void pensa() {
-		if(economizando > 0 || getEnergia() <= 300) {
+		if(passosFuga > 0) {
+			passosFuga--;
+		}else if(economizando > 0 || getEnergia() <= 300) {
 			// fica parado se economizando for positivo ou se tiver pouca energia
 			economizando--;
 			para();
@@ -38,9 +40,7 @@ public class Agente007 extends Agente
 		// 	divide();
 		// }
 
-		if(passosFuga > 0) {
-			passosFuga--;
-		}
+		
 	}
 	
 	public void recebeuEnergia() {
