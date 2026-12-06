@@ -10,6 +10,7 @@ public class Agente007 extends Agente
 {
 	private int passosFuga;
 	private int economizando;
+	private int alvoX = -1, alvoY = -1; // onde o aliado achou cogumelo
 
 	public Agente007(Integer x, Integer y, Integer energia) {
 		super(x, y, energia);
@@ -45,6 +46,10 @@ public class Agente007 extends Agente
 	
 	public void recebeuEnergia() {
 		economizando = 25;
+
+		// avisa aliados próximos que achou cogumelo
+		String msg = getId() + ";" + getX() + ";" + getY();
+		enviaMensagem(msg);
 	}
 	
 	public void tomouDano(int energiaRestanteInimigo) {
