@@ -18,6 +18,35 @@ public class Agente007 extends Agente
 	}
 	
 	public void pensa() {
+		if(alvoX >= 0 && passosFuga == 0) {
+			// se tem um alvo e não está fugindo, vai para esse alvo
+			int dx = alvoX - getX();
+			int dy = alvoY - getY();
+
+			if(Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+				//limpa o alvo se chegou perto
+				alvoX = -1;
+				alvoY = -1;
+			} else {
+				//seta nova direção para ir em direção ao alvo
+				if(Math.abs(dx) >= Math.abs(dy)) {
+					if(dx > 0) {
+						setDirecao(DIREITA);
+					} else {
+						setDirecao(ESQUERDA);
+					}
+				} else {
+					if(dy > 0) {
+						setDirecao(BAIXO);
+					} else {
+						setDirecao(CIMA);
+					}
+				}
+
+				return; 
+			}
+		}
+
 		if(passosFuga > 0) {
 			passosFuga--;
 		}else if(economizando > 0 || getEnergia() <= 300) {
@@ -36,12 +65,6 @@ public class Agente007 extends Agente
 
 			setDirecao(novaDirecao);
 		}
-
-		// if(podeDividir() && getEnergia() >= 1000) {
-		// 	divide();
-		// }
-
-		
 	}
 	
 	public void recebeuEnergia() {
@@ -75,6 +98,18 @@ public class Agente007 extends Agente
 	
 	public void recebeuMensagem(String msg) {
 		// Invocado sempre que um agente aliado próximo envia uma mensagem.
+		try {
+			String[] p = msg.split(";");
+
+			if(p[0].equals("" + getId()) || getEnergia() > 600) {
+				return;
+			}
+
+			alvoX = Integer.parseInt(p[1]);
+			alvoY = Integer.parseInt(p[2]);
+		} catch (Exception e) {
+			// ignora
+		}
 	}
 	
 	public String getEquipe() {
